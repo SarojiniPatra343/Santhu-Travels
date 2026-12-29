@@ -13,11 +13,13 @@ if (!ADMIN_KEY || ADMIN_KEY.startsWith("change-this")) {
 
 const SERVICES = ["Cab booking", "Bus rental", "Driver service"];
 const STATUSES = ["New", "Confirmed", "Completed", "Cancelled"];
-const db = mysql.createPool({ host: DB_HOST, port: Number(DB_PORT), user: DB_USER, password: DB_PASSWORD, database: DB_NAME, dateStrings: true });
+const db = mysql.createPool({ host: DB_HOST, port: Number(DB_PORT), user: DB_USER, password: DB_PASSWORD, database: DB_NAME, dateStrings: true,
+  ssl: process.env.DB_SSL === "true" ? { minVersion: "TLSv1.2", rejectUnauthorized: true } : undefined, enableKeepAlive: true });
 const isText = v => typeof v === "string" && v.trim().length > 0 && v.trim().length <= 100;
 const invalid = res => res.status(400).json({ error: "Please check the details." });
 
 const app = express();
+app.set("trust proxy", Number(process.env.TRUST_PROXY || 0));
 app.use(express.json({ limit: "10kb" }));
 app.use(express.static("public"));
 
@@ -42,7 +44,7 @@ app.post("/api/bookings", limit(10), async (req, res) => {
 
 const scrypt = promisify(crypto.scrypt);
 const sha = v => crypto.createHash("sha256").update(v).digest("hex");
-const cookie = { httpOnly: true, sameSite: "strict", maxAge: 7 * 24 * 60 * 60 * 1000 };
+const cookie = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", maxAge: 7 * 24 * 60 * 60 * 1000 };
 const tokenOf = req => /(?:^|; )session=([a-f0-9]{64})/.exec(req.headers.cookie || "")?.[1];
 async function signIn(res, id, name) {
   const token = crypto.randomBytes(32).toString("hex");
