@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookings admin</title>
+<style>body{font:15px sans-serif;margin:20px}div{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px;text-align:left}input,select,button{font:inherit;padding:6px}</style>
+<h1>Santhu Travels Rajam: bookings</h1>
+<p><button id="load">Refresh</button> <button id="logout">Logout</button> <span id="msg"></span></p>
+<h2>Bookings</h2>
+<datalist id="names"></datalist>
+<div><table><thead><tr><th>Service</th><th>Name</th><th>Mobile</th><th>Pickup</th><th>Drop</th><th>Date</th><th>People</th><th>Driver</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Onboard a driver</h2>
+<p><input id="dname" placeholder="Name"> <input id="dmobile" placeholder="Mobile"> <input id="dlic" placeholder="Licence number"> <input id="daddr" placeholder="Address"> <input id="dexp" type="number" min="0" placeholder="Years"> <input id="dveh" placeholder="Vehicle (Car, Bus)"> <label>Joining date <input id="djoin" type="date"></label> <button id="add">Add driver</button></p>
+<h2>Active drivers</h2>
+<div><table><thead><tr><th>Name</th><th>Mobile</th><th>Licence</th><th>Address</th><th>Years</th><th>Vehicle</th><th>Joined</th><th>Available</th><th>Offboard</th></tr></thead><tbody id="drows"></tbody></table></div>
+<h2>Offboarded drivers</h2>
+<div><table><thead><tr><th>Name</th><th>Mobile</th><th>Licence</th><th>Joined</th><th>Left on</th><th>Reason</th></tr></thead><tbody id="lrows"></tbody></table></div>
+<script>
+const $ = id => document.getElementById(id);
+async function api(url, options = {}) {
+  const res = await fetch(url, { ...options, headers: { "Content-Type": "application/json" } });
+  if (res.status === 401) location.href = "account.html";
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+}
+$("load").onclick = async () => {
+  try {
+    await loadDrivers();
+    const list = await api("/api/admin/bookings");
+    $("rows").replaceChildren(...list.map(row));
+    $("msg").textContent = list.length + " bookings";
+  } catch (e) { $("msg").textContent = e.message; }
+};
+function row(b) {
+  const tr = document.createElement("tr");
+  for (const k of ["Service", "Name", "Mobile", "Pickup", "Drop", "Date", "Passengers"]) tr.insertCell().textContent = b[k];
+  const driver = document.createElement("input");
+  driver.value = b.driver;
+  driver.setAttribute("list", "names");
+  const status = document.createElement("select");
+  ["New", "Confirmed", "Completed", "Cancelled"].forEach(s => status.add(new Option(s)));
+  status.value = b.status;
+  const save = document.createElement("button");
+  save.textContent = "Save";
+  save.onclick = async () => {
+    try {
+      await api("/api/admin/bookings/" + b._id, { method: "PATCH", body: JSON.stringify({ driver: driver.value, status: status.value }) });
+      $("msg").textContent = "Saved";
+    } catch (e) { $("msg").textContent = e.message; }
+  };
+  for (const el of [driver, status, save]) tr.insertCell().append(el);
+  return tr;
+}
+function cells(d, keys) {
+  const tr = document.createElement("tr");
+  for (const k of keys) tr.insertCell().textContent = d[k];
+  return tr;
+}
+async function loadDrivers() {
+  const list = await api("/api/admin/drivers");
+  const active = list.filter(d => !d.left_on);
+  $("names").replaceChildren(...active.filter(d => d.available).map(d => new Option(d.name)));
+  $("drows").replaceChildren(...active.map(d => {
+    const tr = cells(d, ["name", "mobile", "licence", "address", "experience", "vehicle", "joined_on"]);
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = !!d.available;
+    box.onchange = () => change(d.id, { available: box.checked });
+    const left = document.createElement("input"), reason = document.createElement("input"), off = document.createElement("button");
+    left.type = "date";
+    reason.placeholder = "Reason";
+    off.textContent = "Offboard";
+    off.onclick = () => change(d.id + "/offboard", { left: left.value, reason: reason.value });
+    tr.insertCell().append(box);
+    tr.insertCell().append(left, reason, off);
+    return tr;
+  }));
+  $("lrows").replaceChildren(...list.filter(d => d.left_on).map(d =>
+    cells(d, ["name", "mobile", "licence", "joined_on", "left_on", "leaving_reason"])));
+}
+async function change(path, body) {
+  try {
+    await api("/api/admin/drivers/" + path, { method: "PATCH", body: JSON.stringify(body) });
+    await loadDrivers();
+    $("msg").textContent = "Saved";
+  } catch (e) { $("msg").textContent = e.message; }
+}
+const fields = { name: "dname", mobile: "dmobile", licence: "dlic", address: "daddr", experience: "dexp", vehicle: "dveh", joined: "djoin" };
+$("add").onclick = async () => {
+  try {
+    const body = Object.fromEntries(Object.entries(fields).map(([k, id]) => [k, $(id).value]));
+    await api("/api/admin/drivers", { method: "POST", body: JSON.stringify(body) });
+    Object.values(fields).forEach(id => $(id).value = "");
+    await loadDrivers();
+    $("msg").textContent = "Driver added";
+  } catch (e) { $("msg").textContent = e.message; }
+};
+$("logout").onclick = async () => {
+  await fetch("/api/logout", { method: "POST" });
+  location.href = "account.html";
+};
+$("load").onclick();
+</script>
