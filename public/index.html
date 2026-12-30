@@ -12,14 +12,14 @@
 <!-- SEO -->
 <meta name="description" content="Cab booking, bus rental and driver service from Rajam.">
 
-<!-- Open Graph / WhatsApp / Facebook / LinkedIn Thumbnail -->
+<!-- WhatsApp, Facebook and LinkedIn Thumbnail -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Santhu Travels Rajam">
 <meta property="og:description" content="Cab booking, bus rental and driver service from Rajam. Travel Smart... Reach Better... Your Trusted Travel Partner.">
 <meta property="og:url" content="https://santhu-travels-public.vercel.app/">
-<meta property="og:image" content="https://santhu-travels-public.vercel.app/santhu-travels-thumbnail.png">
-<meta property="og:image:secure_url" content="https://santhu-travels-public.vercel.app/santhu-travels-thumbnail.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://santhu-travels-public.vercel.app/santhu-travels-thumbnail.jpg">
+<meta property="og:image:secure_url" content="https://santhu-travels-public.vercel.app/santhu-travels-thumbnail.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Santhu Travels Rajam">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Santhu Travels Rajam">
 <meta name="twitter:description" content="Travel Smart... Reach Better... Your Trusted Travel Partner.">
-<meta name="twitter:image" content="https://santhu-travels-public.vercel.app/santhu-travels-thumbnail.png">
+<meta name="twitter:image" content="https://santhu-travels-public.vercel.app/santhu-travels-thumbnail.jpg">
 
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 
@@ -36,10 +36,14 @@
 :root{--bg:#fff;--soft:#f3f5f9;--card:#fff;--ink:#152238;--muted:#556178;--navy:#0f2344;--gold:#f2b01e;--line:#dde2ea;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1422;--soft:#121b2d;--card:#182338;--ink:#e9eef7;--muted:#a7b2c6;--line:#2c3a54;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0d1422;--soft:#121b2d;--card:#182338;--ink:#e9eef7;--muted:#a7b2c6;--line:#2c3a54;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
-h1,h2,h3{line-height:1.2;margin:0 0 12px;font-weight:800}h1{font-size:clamp(2rem,5vw,3.2rem)}h2{font-size:1.8rem}h3{font-size:1.15rem}
+h1,h2,h3{line-height:1.2;margin:0 0 12px;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.2rem)}
+h2{font-size:1.8rem}
+h3{font-size:1.15rem}
 .wrap{max-width:1040px;margin:auto;padding:0 20px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--navy);color:#fff;z-index:9;border-bottom:1px solid #ffffff22}
 nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:14px}
@@ -54,11 +58,14 @@ label{display:grid;gap:4px;font-size:.88rem;font-weight:600}
 input,select{font:inherit;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;min-width:0}
 button{margin-top:16px;width:100%;font:800 1rem Manrope,sans-serif;background:var(--gold);color:#14141a;border:0;border-radius:6px;padding:13px;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#msg{margin-top:10px}#msg a{color:inherit;font-weight:800}
-section{padding:56px 0}.soft{background:var(--soft)}
+#msg{margin-top:10px}
+#msg a{color:inherit;font-weight:800}
+section{padding:56px 0}
+.soft{background:var(--soft)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:22px}
 .cols>*{border-top:3px solid var(--gold);padding-top:14px}
-p{margin:0 0 10px}.cols p,ol{color:var(--muted)}
+p{margin:0 0 10px}
+.cols p,ol{color:var(--muted)}
 footer{background:var(--navy);color:#fff;padding:28px 0}
 nav a.reg{background:var(--gold);color:#14141a;padding:6px 14px;border-radius:6px;margin:0}
 #account button{width:auto;margin:0 0 0 8px;padding:6px 14px}
@@ -213,9 +220,9 @@ const PHONES = ["+91 9848895120", "+91 7780284999"];
 document.getElementById("book").addEventListener("submit", async e => {
   e.preventDefault();
 
-  const form = e.target,
-  msg = document.getElementById("msg"),
-  btn = form.querySelector("button");
+  const form = e.target;
+  const msg = document.getElementById("msg");
+  const btn = form.querySelector("button");
 
   btn.disabled = true;
   msg.textContent = "Sending...";
@@ -229,7 +236,7 @@ document.getElementById("book").addEventListener("submit", async e => {
 
     const data = await res.json();
 
-    if (!res.ok) throw new Error(data.error);
+    if (!res.ok) throw new Error(data.error || "Request failed");
 
     msg.textContent = "Booking received. We will call you to confirm.";
     form.reset();
@@ -250,9 +257,9 @@ fetch("/api/drivers")
 
   document.getElementById("driverList").replaceChildren(...list.map(d => {
 
-    const box = document.createElement("div"),
-    name = document.createElement("h3"),
-    info = document.createElement("p");
+    const box = document.createElement("div");
+    const name = document.createElement("h3");
+    const info = document.createElement("p");
 
     name.textContent = d.name;
     info.textContent = d.experience + " years experience. Drives: " + d.vehicle;
@@ -273,8 +280,8 @@ fetch("/api/me")
 
   if (!name) return;
 
-  const who = document.createElement("span"),
-  out = document.createElement("button");
+  const who = document.createElement("span");
+  const out = document.createElement("button");
 
   who.textContent = "Hi, " + name;
   out.textContent = "Logout";
