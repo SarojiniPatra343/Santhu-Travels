@@ -1,17 +1,37 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <title>Santhu Travels Rajam</title>
+
 <link rel="icon" type="image/png" href="icon.png">
+
+<!-- SEO -->
+<meta name="description" content="Cab booking, bus rental and driver service from Rajam.">
+
+<!-- Open Graph / WhatsApp / Facebook / LinkedIn Thumbnail -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Santhu Travels Rajam">
-<meta property="og:description" content="Cab booking, bus rental and driver service from Rajam.">
-<meta property="og:image" content="https://santhu-travels-public.vercel.app/thumbnail.png">
+<meta property="og:description" content="Cab booking, bus rental and driver service from Rajam. Travel Smart... Reach Better... Your Trusted Travel Partner.">
+<meta property="og:url" content="https://santhu-travels-public.vercel.app/">
+<meta property="og:image" content="https://santhu-travels-public.vercel.app/santhu-travels-thumbnail.png">
+<meta property="og:image:secure_url" content="https://santhu-travels-public.vercel.app/santhu-travels-thumbnail.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Santhu Travels Rajam">
+
+<!-- Twitter / X Thumbnail -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Home page for Santhu Travels Rajam, a travel service for cab booking, bus rental and driver hire. Visitors see contact numbers and send a booking request by WhatsApp. Navy and gold layout with navigation and booking form.">
+<meta name="twitter:title" content="Santhu Travels Rajam">
+<meta name="twitter:description" content="Travel Smart... Reach Better... Your Trusted Travel Partner.">
+<meta name="twitter:image" content="https://santhu-travels-public.vercel.app/santhu-travels-thumbnail.png">
+
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#fff;--soft:#f3f5f9;--card:#fff;--ink:#152238;--muted:#556178;--navy:#0f2344;--gold:#f2b01e;--line:#dde2ea;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1422;--soft:#121b2d;--card:#182338;--ink:#e9eef7;--muted:#a7b2c6;--line:#2c3a54;color-scheme:dark}}
@@ -44,42 +64,141 @@ nav a.reg{background:var(--gold);color:#14141a;padding:6px 14px;border-radius:6p
 #account button{width:auto;margin:0 0 0 8px;padding:6px 14px}
 </style>
 </head>
+
 <body>
-<nav><div class="wrap"><img src="icon.png" alt="Santhu Travels Rajam" style="height:56px;width:auto"><div><a href="#services">Services</a><a href="#drivers">Drivers</a><a href="#how">How to book</a><a href="#contact">Contact</a><span id="account"><a href="account.html">Login</a><a href="account.html#register" class="reg">Register</a></span></div></div></nav>
-<header><div class="wrap hero">
-<div><h1>Comfortable travel from Rajam, for every journey</h1>
-<p>Book a cab, rent a bus or hire a driver. Tell us your trip and we will confirm the vehicle and fare.</p>
-<div class="plates" id="phones"></div></div>
-<form id="book"><h2>Book your trip</h2>
-<div class="fields">
-<label>Service<select name="Service"><option>Cab booking</option><option>Bus rental</option><option>Driver service</option></select></label>
-<label>Your name<input name="Name" required></label>
-<label>Mobile number<input name="Mobile" type="tel" pattern="[0-9+ ]{10,15}" required></label>
-<label>Pickup place<input name="Pickup" required></label>
-<label>Drop place<input name="Drop" required></label>
-<label>Travel date<input name="Date" type="date" required></label>
-<label>Passengers<input name="Passengers" type="number" min="1" value="1"></label>
+
+<nav>
+<div class="wrap">
+<img src="icon.png" alt="Santhu Travels Rajam" style="height:56px;width:auto">
+<div>
+<a href="#services">Services</a>
+<a href="#drivers">Drivers</a>
+<a href="#how">How to book</a>
+<a href="#contact">Contact</a>
+<span id="account">
+<a href="account.html">Login</a>
+<a href="account.html#register" class="reg">Register</a>
+</span>
 </div>
+</div>
+</nav>
+
+<header>
+<div class="wrap hero">
+
+<div>
+<h1>Comfortable travel from Rajam, for every journey</h1>
+<p>Book a cab, rent a bus or hire a driver. Tell us your trip and we will confirm the vehicle and fare.</p>
+<div class="plates" id="phones"></div>
+</div>
+
+<form id="book">
+<h2>Book your trip</h2>
+
+<div class="fields">
+
+<label>Service
+<select name="Service">
+<option>Cab booking</option>
+<option>Bus rental</option>
+<option>Driver service</option>
+</select>
+</label>
+
+<label>Your name
+<input name="Name" required>
+</label>
+
+<label>Mobile number
+<input name="Mobile" type="tel" pattern="[0-9+ ]{10,15}" required>
+</label>
+
+<label>Pickup place
+<input name="Pickup" required>
+</label>
+
+<label>Drop place
+<input name="Drop" required>
+</label>
+
+<label>Travel date
+<input name="Date" type="date" required>
+</label>
+
+<label>Passengers
+<input name="Passengers" type="number" min="1" value="1">
+</label>
+
+</div>
+
 <button>Send booking request</button>
 <div id="msg" aria-live="polite"></div>
 </form>
-</div></header>
+
+</div>
+</header>
+
 <main>
-<section id="services"><div class="wrap"><h2>Our services</h2><div class="cols">
-<div><h3>Cab booking</h3><p>Local rides, outstation trips, and station or airport pickup and drop.</p></div>
-<div><h3>Bus rental</h3><p>Buses for weddings, pilgrimages, school trips and group tours.</p></div>
-<div><h3>Driver service</h3><p>A driver for your own vehicle, for a single day or a long journey.</p></div>
-</div></div></section>
-<section id="drivers"><div class="wrap"><h2>Our drivers</h2><p id="driverMsg">Loading drivers...</p><div class="cols" id="driverList"></div></div></section>
-<section id="how" class="soft"><div class="wrap"><h2>How to book</h2><ol>
+
+<section id="services">
+<div class="wrap">
+<h2>Our services</h2>
+<div class="cols">
+
+<div>
+<h3>Cab booking</h3>
+<p>Local rides, outstation trips, and station or airport pickup and drop.</p>
+</div>
+
+<div>
+<h3>Bus rental</h3>
+<p>Buses for weddings, pilgrimages, school trips and group tours.</p>
+</div>
+
+<div>
+<h3>Driver service</h3>
+<p>A driver for your own vehicle, for a single day or a long journey.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="drivers">
+<div class="wrap">
+<h2>Our drivers</h2>
+<p id="driverMsg">Loading drivers...</p>
+<div class="cols" id="driverList"></div>
+</div>
+</section>
+
+<section id="how" class="soft">
+<div class="wrap">
+<h2>How to book</h2>
+<ol>
 <li>Send your trip details using the form, or call us.</li>
 <li>We confirm availability and the fare.</li>
-<li>Your vehicle or driver arrives at the pickup place.</li></ol></div></section>
-<section id="contact"><div class="wrap"><h2>Contact us</h2>
-<p>Santhu Travels Rajam, Rajam, Andhra Pradesh</p><div class="plates" id="phones2"></div></div></section>
+<li>Your vehicle or driver arrives at the pickup place.</li>
+</ol>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+<h2>Contact us</h2>
+<p>Santhu Travels Rajam, Rajam, Andhra Pradesh</p>
+<div class="plates" id="phones2"></div>
+</div>
+</section>
+
 </main>
-<footer><div class="wrap">© 2026 Santhu Travels Rajam</div></footer>
+
+<footer>
+<div class="wrap">© 2026 Santhu Travels Rajam</div>
+</footer>
+
 <script>
+
 // Replace with your real numbers.
 const PHONES = ["+91 9848895120", "+91 7780284999"];
 
@@ -90,46 +209,87 @@ const PHONES = ["+91 9848895120", "+91 7780284999"];
   a.textContent = n;
   document.getElementById(id).append(a);
 }));
+
 document.getElementById("book").addEventListener("submit", async e => {
   e.preventDefault();
-  const form = e.target, msg = document.getElementById("msg"), btn = form.querySelector("button");
+
+  const form = e.target,
+  msg = document.getElementById("msg"),
+  btn = form.querySelector("button");
+
   btn.disabled = true;
   msg.textContent = "Sending...";
+
   try {
     const res = await fetch("/api/bookings", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(Object.fromEntries(new FormData(form)))
     });
+
     const data = await res.json();
+
     if (!res.ok) throw new Error(data.error);
+
     msg.textContent = "Booking received. We will call you to confirm.";
     form.reset();
+
   } catch (err) {
     msg.textContent = "Booking not sent. " + err.message + " You can also call us.";
   }
+
   btn.disabled = false;
 });
 
-fetch("/api/drivers").then(r => r.ok ? r.json() : Promise.reject()).then(list => {
-  document.getElementById("driverMsg").textContent = list.length ? "Call us to hire one of these drivers." : "Call us to ask about drivers.";
+fetch("/api/drivers")
+.then(r => r.ok ? r.json() : Promise.reject())
+.then(list => {
+
+  document.getElementById("driverMsg").textContent =
+    list.length ? "Call us to hire one of these drivers." : "Call us to ask about drivers.";
+
   document.getElementById("driverList").replaceChildren(...list.map(d => {
-    const box = document.createElement("div"), name = document.createElement("h3"), info = document.createElement("p");
+
+    const box = document.createElement("div"),
+    name = document.createElement("h3"),
+    info = document.createElement("p");
+
     name.textContent = d.name;
     info.textContent = d.experience + " years experience. Drives: " + d.vehicle;
+
     box.append(name, info);
     return box;
-  }));
-}).catch(() => { document.getElementById("driverMsg").textContent = "Call us to ask about drivers."; });
 
-fetch("/api/me").then(r => r.json()).then(({ name }) => {
+  }));
+
+})
+.catch(() => {
+  document.getElementById("driverMsg").textContent = "Call us to ask about drivers.";
+});
+
+fetch("/api/me")
+.then(r => r.json())
+.then(({ name }) => {
+
   if (!name) return;
-  const who = document.createElement("span"), out = document.createElement("button");
+
+  const who = document.createElement("span"),
+  out = document.createElement("button");
+
   who.textContent = "Hi, " + name;
   out.textContent = "Logout";
-  out.onclick = async () => { await fetch("/api/logout", { method: "POST" }); location.reload(); };
+
+  out.onclick = async () => {
+    await fetch("/api/logout", { method: "POST" });
+    location.reload();
+  };
+
   document.getElementById("account").replaceChildren(who, out);
-}).catch(() => {});
+
+})
+.catch(() => {});
+
 </script>
+
 </body>
 </html>
